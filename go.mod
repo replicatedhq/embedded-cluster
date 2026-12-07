@@ -27,7 +27,7 @@ require (
 	github.com/k0sproject/k0s v1.37.4-0.20261205183047-730cad989bc6
 	github.com/mattn/go-isatty v0.0.24
 	github.com/ohler55/ojg v1.28.10
-	github.com/onsi/ginkgo/v2 v2.33.1
+	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.44.0
 	github.com/opencontainers/image-spec v1.1.1
 	github.com/pkg/errors v0.9.1
