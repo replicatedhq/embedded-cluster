@@ -11,5 +11,5 @@ images:
     seaweedfs:
         repo: proxy.replicated.com/library/seaweedfs
         tag:
-            amd64: 4.56-amd64@sha256:60abd57372d695ebf882099457f08cc0cb2ff28b65cb73f09fbe681793fac037
-            arm64: 4.56-arm64@sha256:4372cf874cdb176db8c3a7bc0ea0f90b3f79b470fb6ed51e8fe6605c41dfe655
+            amd64: 4.56-amd64@sha256:462e9e5b1925e122d8f87b86fb6811d790a6753548e5e813ce0c69579de0a12c
+            arm64: 4.56-arm64@sha256:0bb38f21b86b58d04041fd9345e3d56ee7514ca3ad95dd8dbba8021081f7c8ef
