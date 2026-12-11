@@ -5,11 +5,11 @@
 # $ make buildtools
 # $ output/bin/buildtools update addon <addon name>
 #
-version: 4.56.0
+version: 4.57.0
 location: oci://proxy.replicated.com/anonymous/registry.replicated.com/ec-charts/seaweedfs
 images:
     seaweedfs:
         repo: proxy.replicated.com/library/seaweedfs
         tag:
-            amd64: 4.56-amd64@sha256:462e9e5b1925e122d8f87b86fb6811d790a6753548e5e813ce0c69579de0a12c
-            arm64: 4.56-arm64@sha256:0bb38f21b86b58d04041fd9345e3d56ee7514ca3ad95dd8dbba8021081f7c8ef
+            amd64: 4.57-amd64@sha256:21ff3c3cc5ffeb574306535ff4ce57742821d177a2e9d9d639dc494575010dd4
+            arm64: 4.57-arm64@sha256:406608bf4a01bc954a790a0941b01ae46810e21f9540a9dde1eaeb503433d8c2
