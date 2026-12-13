@@ -49,8 +49,8 @@ require (
 	golang.org/x/term v0.49.0
 	gopkg.in/yaml.v2 v2.4.0
 	gotest.tools v2.2.0+incompatible
-	helm.sh/helm/v3 v3.22.1
-	helm.sh/helm/v4 v4.3.2
+	helm.sh/helm/v3 v3.22.2
+	helm.sh/helm/v4 v4.3.3
 	k8s.io/api v0.37.3
 	k8s.io/apiextensions-apiserver v0.37.3
 	k8s.io/apimachinery v0.37.3
@@ -58,7 +58,7 @@ require (
 	k8s.io/component-helpers v0.37.3
 	k8s.io/kubectl v0.37.3
 	k8s.io/utils v0.0.0-20260707023825-cf1189d6abe3
-	oras.land/oras-go/v2 v2.7.0
+	oras.land/oras-go/v2 v2.7.1
 	sigs.k8s.io/controller-runtime v0.25.3
 	sigs.k8s.io/yaml v1.6.0
 )
