@@ -5,7 +5,7 @@ import (
 
 	"dagger/embedded-cluster/internal/dagger"
 
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 )
 
 func parseLicense(ctx context.Context, licenseFile *dagger.File) (contents string, licenseID string, channelID string, err error) {

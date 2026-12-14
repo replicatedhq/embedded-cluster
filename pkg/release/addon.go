@@ -9,7 +9,7 @@ import (
 	"text/template"
 
 	"github.com/replicatedhq/embedded-cluster/pkg/helpers"
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 )
 
 const metadataPreface = `#
