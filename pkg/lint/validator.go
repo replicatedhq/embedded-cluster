@@ -182,7 +182,7 @@ func (v *Validator) ValidateFile(path string) (*ValidationResult, error) {
 func (v *Validator) validateYAMLSyntax(data []byte) error {
 	reader := bytes.NewReader(data)
 	decoder := yaml.NewDecoder(reader)
-	decoder.SetStrict(true) // Catches duplicate keys, wrong types, etc.
+	// yaml.v3 rejects duplicate mapping keys by default, so no strict opt-in is needed.
 
 	for {
 		var doc interface{}
