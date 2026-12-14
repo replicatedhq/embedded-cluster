@@ -15,7 +15,7 @@ import (
 	"github.com/replicatedhq/embedded-cluster/pkg/helpers"
 	"github.com/urfave/cli/v2"
 	"go.yaml.in/yaml/v3"
-	"helm.sh/helm/v3/pkg/repo"
+	"helm.sh/helm/v4/pkg/repo/v1"
 )
 
 var metadataCommand = &cli.Command{
@@ -94,7 +94,7 @@ func extractImagesFromHelmExtensions(ctx context.Context, hcli helm.Client, repo
 			CAFile:   entry.CAFile,
 		}
 		if entry.Insecure != nil {
-			repo.InsecureSkipTLSverify = *entry.Insecure
+			repo.InsecureSkipTLSVerify = *entry.Insecure
 		}
 		err := hcli.AddRepo(ctx, repo)
 		if err != nil {
