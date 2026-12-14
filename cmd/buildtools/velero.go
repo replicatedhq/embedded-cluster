@@ -52,7 +52,7 @@ var updateVeleroAddonCommand = &cli.Command{
 	Name:      "velero",
 	Usage:     "Updates the Velero addon",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating velero addon")
 
 		hcli, err := NewHelm()
@@ -66,7 +66,7 @@ var updateVeleroAddonCommand = &cli.Command{
 			logrus.Infof("using input override from INPUT_VELERO_CHART_VERSION: %s", nextChartVersion)
 		} else {
 			logrus.Infof("fetching the latest velero chart version")
-			latest, err := LatestChartVersion(c.Context, hcli, veleroRepo, "velero")
+			latest, err := LatestChartVersion(ctx, hcli, veleroRepo, "velero")
 			if err != nil {
 				return fmt.Errorf("failed to get the latest velero chart version: %v", err)
 			}
@@ -80,7 +80,7 @@ var updateVeleroAddonCommand = &cli.Command{
 			logrus.Infof("velero chart version is already up-to-date")
 		} else {
 			logrus.Infof("mirroring velero chart version %s", nextChartVersion)
-			if err := MirrorChart(c.Context, hcli, veleroRepo, "velero", nextChartVersion); err != nil {
+			if err := MirrorChart(ctx, hcli, veleroRepo, "velero", nextChartVersion); err != nil {
 				return fmt.Errorf("failed to mirror velero chart: %v", err)
 			}
 		}
@@ -89,12 +89,12 @@ var updateVeleroAddonCommand = &cli.Command{
 		upstream = addProxyAnonymousPrefix(upstream)
 		withproto := fmt.Sprintf("oci://%s", upstream)
 
-		veleroVersion, err := findVeleroVersionFromChart(c.Context, hcli, withproto, nextChartVersion)
+		veleroVersion, err := findVeleroVersionFromChart(ctx, hcli, withproto, nextChartVersion)
 		if err != nil {
 			return fmt.Errorf("failed to find velero version from chart: %w", err)
 		}
 
-		awsPluginVersion, err := findBestAWSPluginVersion(c.Context, veleroVersion)
+		awsPluginVersion, err := findBestAWSPluginVersion(ctx, veleroVersion)
 		if err != nil {
 			return fmt.Errorf("failed to find latest velero plugin for aws version: %w", err)
 		}
@@ -102,7 +102,7 @@ var updateVeleroAddonCommand = &cli.Command{
 
 		logrus.Infof("updating velero images")
 
-		err = updateVeleroAddonImages(c.Context, hcli, withproto, nextChartVersion, awsPluginVersion, nil)
+		err = updateVeleroAddonImages(ctx, hcli, withproto, nextChartVersion, awsPluginVersion, nil)
 		if err != nil {
 			return fmt.Errorf("failed to update velero images: %w", err)
 		}
@@ -117,7 +117,7 @@ var updateVeleroImagesCommand = &cli.Command{
 	Name:      "velero",
 	Usage:     "Updates the velero images",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating velero images")
 
 		hcli, err := NewHelm()
@@ -136,7 +136,7 @@ var updateVeleroImagesCommand = &cli.Command{
 		awsPluginVersion = strings.TrimSuffix(awsPluginVersion, "-amd64")
 		awsPluginVersion = strings.TrimPrefix(awsPluginVersion, "v")
 
-		err = updateVeleroAddonImages(c.Context, hcli, current.Location, current.Version, awsPluginVersion, c.StringSlice("image"))
+		err = updateVeleroAddonImages(ctx, hcli, current.Location, current.Version, awsPluginVersion, c.StringSlice("image"))
 		if err != nil {
 			return fmt.Errorf("failed to update velero images: %w", err)
 		}
