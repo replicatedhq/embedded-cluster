@@ -7,7 +7,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 const environmentUsageText = `
@@ -25,7 +25,7 @@ func main() {
 		syscall.SIGTERM,
 	)
 	defer cancel()
-	var app = &cli.App{
+	var app = &cli.Command{
 		Name:  "buildtools",
 		Usage: "Provide a set of tools for building embedded cluster binarires",
 		Commands: []*cli.Command{
@@ -33,7 +33,7 @@ func main() {
 			metadataCommand,
 		},
 	}
-	if err := app.RunContext(ctx, os.Args); err != nil {
+	if err := app.Run(ctx, os.Args); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

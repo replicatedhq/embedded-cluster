@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"strings"
 
@@ -8,7 +9,7 @@ import (
 	"github.com/replicatedhq/embedded-cluster/pkg/helm"
 	"github.com/replicatedhq/embedded-cluster/pkg/release"
 	"github.com/sirupsen/logrus"
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 var adminconsoleImageComponents = map[string]addonComponent{
@@ -34,7 +35,7 @@ var updateAdminConsoleAddonCommand = &cli.Command{
 	Name:      "adminconsole",
 	Usage:     "Updates the Admin Console addon",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating admin console addon")
 
 		hcli, err := NewHelm()
@@ -44,7 +45,7 @@ var updateAdminConsoleAddonCommand = &cli.Command{
 		defer hcli.Close()
 
 		logrus.Infof("getting admin console latest tag")
-		latest, err := GetLatestKotsHelmTag(c.Context)
+		latest, err := GetLatestKotsHelmTag(ctx)
 		if err != nil {
 			return fmt.Errorf("failed to get admin console latest tag: %w", err)
 		}
@@ -78,7 +79,7 @@ var updateAdminConsoleAddonCommand = &cli.Command{
 			return fmt.Errorf("failed to get images from admin console chart: %w", err)
 		}
 
-		metaImages, err := UpdateImages(c.Context, adminconsoleImageComponents, adminconsole.Metadata.Images, images, nil)
+		metaImages, err := UpdateImages(ctx, adminconsoleImageComponents, adminconsole.Metadata.Images, images, nil)
 		if err != nil {
 			return fmt.Errorf("failed to update images: %w", err)
 		}

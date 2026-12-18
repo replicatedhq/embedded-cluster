@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/sirupsen/logrus"
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 	"helm.sh/helm/v3/pkg/repo"
 
 	"github.com/replicatedhq/embedded-cluster/pkg/addons/registry"
@@ -36,7 +36,7 @@ var updateRegistryAddonCommand = &cli.Command{
 	Name:      "registry",
 	Usage:     "Updates the Registry addon",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating registry addon")
 
 		hcli, err := NewHelm()
@@ -50,7 +50,7 @@ var updateRegistryAddonCommand = &cli.Command{
 			logrus.Infof("using input override from INPUT_REGISTRY_CHART_VERSION: %s", nextChartVersion)
 		} else {
 			logrus.Infof("fetching the latest docker-registry chart version")
-			latest, err := LatestChartVersion(c.Context, hcli, registryRepo, "docker-registry")
+			latest, err := LatestChartVersion(ctx, hcli, registryRepo, "docker-registry")
 			if err != nil {
 				return fmt.Errorf("failed to get the latest docker-registry chart version: %v", err)
 			}
@@ -66,7 +66,7 @@ var updateRegistryAddonCommand = &cli.Command{
 		}
 
 		logrus.Infof("mirroring docker-registry chart version %s", nextChartVersion)
-		if err := MirrorChart(c.Context, hcli, registryRepo, "docker-registry", nextChartVersion); err != nil {
+		if err := MirrorChart(ctx, hcli, registryRepo, "docker-registry", nextChartVersion); err != nil {
 			return fmt.Errorf("failed to mirror docker-registry chart: %v", err)
 		}
 
@@ -76,7 +76,7 @@ var updateRegistryAddonCommand = &cli.Command{
 
 		logrus.Infof("updating registry images")
 
-		err = updateRegistryAddonImages(c.Context, hcli, withproto, nextChartVersion, nil)
+		err = updateRegistryAddonImages(ctx, hcli, withproto, nextChartVersion, nil)
 		if err != nil {
 			return fmt.Errorf("failed to update registry images: %w", err)
 		}
@@ -91,7 +91,7 @@ var updateRegistryImagesCommand = &cli.Command{
 	Name:      "registry",
 	Usage:     "Updates the registry images",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating registry images")
 
 		hcli, err := NewHelm()
@@ -102,7 +102,7 @@ var updateRegistryImagesCommand = &cli.Command{
 
 		current := registry.Metadata
 
-		err = updateRegistryAddonImages(c.Context, hcli, current.Location, current.Version, c.StringSlice("image"))
+		err = updateRegistryAddonImages(ctx, hcli, current.Location, current.Version, c.StringSlice("image"))
 		if err != nil {
 			return fmt.Errorf("failed to update registry images: %w", err)
 		}
