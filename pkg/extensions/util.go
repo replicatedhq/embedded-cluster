@@ -11,7 +11,7 @@ import (
 	ecv1beta1 "github.com/replicatedhq/embedded-cluster/kinds/apis/v1beta1"
 	"github.com/replicatedhq/embedded-cluster/pkg/helm"
 	"github.com/sirupsen/logrus"
-	helmrepo "helm.sh/helm/v3/pkg/repo"
+	helmrepo "helm.sh/helm/v4/pkg/repo/v1"
 )
 
 func addRepos(ctx context.Context, hcli helm.Client, repos []k0sv1beta1.Repository) error {
@@ -28,7 +28,7 @@ func addRepos(ctx context.Context, hcli helm.Client, repos []k0sv1beta1.Reposito
 			CAFile:   r.CAFile,
 		}
 		if r.Insecure != nil {
-			helmRepo.InsecureSkipTLSverify = *r.Insecure
+			helmRepo.InsecureSkipTLSVerify = *r.Insecure
 		}
 		if err := hcli.AddRepo(ctx, helmRepo); err != nil {
 			return errors.Wrapf(err, "add helm repository %s", r.Name)
