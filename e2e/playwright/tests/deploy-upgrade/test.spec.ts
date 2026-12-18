@@ -1,4 +1,4 @@
-import { test, expect, Page, FrameLocator } from '@playwright/test';
+import { test, expect, Page, FrameLocator, errors } from '@playwright/test';
 import { login, vaidateAppAndClusterReady } from '../shared';
 
 test('deploy upgrade', async ({ page }) => {
@@ -96,7 +96,26 @@ async function waitForClusterUpdate(page: Page) {
 }
 
 async function verifyUpgradeSuccess(page: Page) {
-  await expect(page.locator('.available-update-row', { hasText: process.env.APP_UPGRADE_VERSION })).not.toBeVisible({ timeout: 5 * 60 * 1000 });
+  // The admin console only fetches available updates once, when the Version
+  // history page mounts (see initiateUpgrade), so the list can keep showing
+  // the deployed version's row after the upgrade has finished. Poll with page
+  // reloads instead of waiting on the stale list.
+  const updateRow = page.locator('.available-update-row', { hasText: process.env.APP_UPGRADE_VERSION });
+  const maxAttempts = 5; // 5 * 60s = 5 min, the same overall budget as before
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      await expect(updateRow).not.toBeVisible({ timeout: 60 * 1000 });
+      break;
+    } catch (e) {
+      const stale = e instanceof errors.TimeoutError ||
+        (e instanceof Error && e.message.startsWith('expect('));
+      if (!stale || attempt === maxAttempts) {
+        throw e;
+      }
+      console.log(`upgrade version still listed as available (attempt ${attempt}/${maxAttempts}), reloading`);
+      await page.reload();
+    }
+  }
   await expect(page.locator('.VersionHistoryRow').filter({ hasText: process.env.APP_UPGRADE_VERSION }).filter({ hasText: 'Currently deployed version' })).toBeVisible({ timeout: 90 * 1000 });
   await page.getByRole('link', { name: 'Dashboard', exact: true }).click();
   await expect(page.locator('.VersionCard-content--wrapper')).toContainText(process.env.APP_UPGRADE_VERSION);
