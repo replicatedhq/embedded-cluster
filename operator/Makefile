@@ -125,7 +125,8 @@ controller-gen: $(CONTROLLER_GEN) ## Download controller-gen locally if necessar
 $(CONTROLLER_GEN): $(LOCALBIN)
 	@test -s $(LOCALBIN)/controller-gen && $(LOCALBIN)/controller-gen --version | grep -q $(CONTROLLER_TOOLS_VERSION) || \
 	echo "Installing controller-gen version $(CONTROLLER_TOOLS_VERSION) to $(LOCALBIN)" && \
-	go install sigs.k8s.io/controller-tools/cmd/controller-gen@$(CONTROLLER_TOOLS_VERSION) && \
+	( for i in 1 2 3; do go install sigs.k8s.io/controller-tools/cmd/controller-gen@$(CONTROLLER_TOOLS_VERSION) && exit 0; \
+		echo "go install controller-gen attempt $$i/3 failed, retrying in $$((i*5))s"; sleep $$((i*5)); done; exit 1 ) && \
 	test -s $(GOBIN)/controller-gen && \
 		ln -sf $(GOBIN)/controller-gen $(LOCALBIN)/controller-gen || \
 		ln -sf $(GOBIN)/$(shell go env GOOS)_$(shell go env GOARCH)/controller-gen $(LOCALBIN)/controller-gen
@@ -140,7 +141,8 @@ envtest: $(ENVTEST) ## Download envtest-setup locally if necessary.
 $(ENVTEST): $(LOCALBIN)
 	@test -s $(LOCALBIN)/setup-envtest || \
 	echo "Installing setup-envtest to $(LOCALBIN)" && \
-	go install sigs.k8s.io/controller-runtime/tools/setup-envtest@latest && \
+	( for i in 1 2 3; do go install sigs.k8s.io/controller-runtime/tools/setup-envtest@latest && exit 0; \
+		echo "go install setup-envtest attempt $$i/3 failed, retrying in $$((i*5))s"; sleep $$((i*5)); done; exit 1 ) && \
 	test -s $(GOBIN)/setup-envtest && \
 		ln -sf $(GOBIN)/setup-envtest $(LOCALBIN)/setup-envtest || \
 		ln -sf $(GOBIN)/$(shell go env GOOS)_$(shell go env GOARCH)/setup-envtest $(LOCALBIN)/setup-envtest
