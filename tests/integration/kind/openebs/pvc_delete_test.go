@@ -68,16 +68,23 @@ func TestOpenEBS_DeletePVCRemovesPV(t *testing.T) {
 	require.NoError(t, kcli.Delete(t.Context(), pod), "failed to delete pod")
 	require.NoError(t, kcli.Delete(t.Context(), pvc), "failed to delete pvc")
 
+	wait := 90 * time.Second
+	// Stop before the test binary's -test.timeout. That timeout panics,
+	// which skips cleanup and hides this test's failure message.
+	if d, ok := t.Deadline(); ok && time.Until(d)-30*time.Second < wait {
+		wait = time.Until(d) - 30*time.Second
+	}
+
 	// The provisioner runs a cleanup pod to remove the folder, then deletes the PV.
 	deleted := assert.Eventually(t, func() bool {
 		err := kcli.Get(t.Context(), client.ObjectKey{Name: pvName}, &corev1.PersistentVolume{})
 		return k8serrors.IsNotFound(err)
-	}, 90*time.Second, 3*time.Second)
+	}, wait, 3*time.Second)
 	if !deleted {
 		pv := &corev1.PersistentVolume{}
 		err := kcli.Get(t.Context(), client.ObjectKey{Name: pvName}, pv)
 		if k8serrors.IsNotFound(err) {
-			t.Fatalf("pv %s was deleted only after the 90s timeout", pvName)
+			t.Fatalf("pv %s was deleted only after the %s timeout", pvName, wait)
 		}
 		require.NoError(t, err, "failed to get pv")
 		// PVs are cluster scoped, so the namespace is ignored.
