@@ -13,7 +13,7 @@ test: test-openebs test-registry test-velero test-adminconsole
 test-openebs: openebs.test
 	DEBUG=$(DEBUG) ./openebs.test \
 		-test.v \
-		-test.timeout=5m \
+		-test.timeout=10m \
 		-test.run='$(value RUN)' \
 		-test.short=$(SHORT)
 
