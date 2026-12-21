@@ -87,9 +87,20 @@ func KubectlApply(t *testing.T, kubeconfig string, namespace string, file string
 	t.Logf("applied %s", filepath.Base(file))
 }
 
+// waitContext returns a context for a wait that ends after timeout, or 30s
+// before the test binary's -test.timeout if that comes first. The -test.timeout
+// panic skips cleanup and hides the test's own failure message, so a slow wait
+// should fail before it.
+func waitContext(t *testing.T, timeout time.Duration) (context.Context, context.CancelFunc) {
+	if d, ok := t.Deadline(); ok {
+		timeout = min(timeout, time.Until(d)-30*time.Second)
+	}
+	return context.WithTimeout(t.Context(), timeout)
+}
+
 func WaitForPodComplete(t *testing.T, kubeconfig string, namespace string, name string, timeout time.Duration) {
 	t.Logf("waiting for pod %s:%s to be succeeded", namespace, name)
-	ctx, cancel := context.WithTimeout(t.Context(), timeout)
+	ctx, cancel := waitContext(t, timeout)
 	defer cancel()
 	err := wait.PollUntilContextCancel(ctx, 2*time.Second, true, func(ctx context.Context) (bool, error) {
 		return isPodSucceeded(kubeconfig, namespace, name)
@@ -121,7 +132,7 @@ func isPodSucceeded(kubeconfig string, namespace string, name string) (bool, err
 
 func WaitForDeployment(t *testing.T, kubeconfig string, namespace string, name string, replicas int, timeout time.Duration) {
 	t.Logf("waiting for deployment %s:%s to be ready", namespace, name)
-	ctx, cancel := context.WithTimeout(t.Context(), timeout)
+	ctx, cancel := waitContext(t, timeout)
 	defer cancel()
 	err := wait.PollUntilContextCancel(ctx, 2*time.Second, true, func(ctx context.Context) (bool, error) {
 		return isDeploymentReady(kubeconfig, namespace, name, replicas)
@@ -186,7 +197,7 @@ func GetDaemonSet(t *testing.T, kubeconfig string, namespace string, name string
 
 func WaitForStorageClass(t *testing.T, kubeconfig string, name string, timeout time.Duration) {
 	t.Logf("waiting for storageclass %s", name)
-	ctx, cancel := context.WithTimeout(t.Context(), timeout)
+	ctx, cancel := waitContext(t, timeout)
 	defer cancel()
 	err := wait.PollUntilContextCancel(ctx, 2*time.Second, true, func(ctx context.Context) (bool, error) {
 		cmd := exec.Command(
