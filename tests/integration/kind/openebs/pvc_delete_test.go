@@ -74,6 +74,11 @@ func TestOpenEBS_DeletePVCRemovesPV(t *testing.T) {
 	if d, ok := t.Deadline(); ok {
 		wait = min(wait, time.Until(d)-30*time.Second)
 	}
+	// Fail clearly when earlier tests used up the time, instead of reporting
+	// the pv as stuck without waiting for it.
+	if wait <= 0 {
+		t.Fatalf("no time left before the test timeout to wait for pv %s to be deleted", pvName)
+	}
 
 	// The provisioner runs a cleanup pod to remove the folder, then deletes the PV.
 	deleted := assert.Eventually(t, func() bool {
