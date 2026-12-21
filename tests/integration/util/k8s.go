@@ -95,6 +95,11 @@ func waitContext(t *testing.T, timeout time.Duration) (context.Context, context.
 	if d, ok := t.Deadline(); ok {
 		timeout = min(timeout, time.Until(d)-30*time.Second)
 	}
+	// Fail clearly when earlier steps used up the time, instead of reporting
+	// a timeout for a wait that never ran.
+	if timeout <= 0 {
+		t.Fatalf("no time left before the test timeout to wait")
+	}
 	return context.WithTimeout(t.Context(), timeout)
 }
 
