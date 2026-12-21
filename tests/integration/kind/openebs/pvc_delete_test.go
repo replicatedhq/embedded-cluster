@@ -69,10 +69,10 @@ func TestOpenEBS_DeletePVCRemovesPV(t *testing.T) {
 	require.NoError(t, kcli.Delete(t.Context(), pvc), "failed to delete pvc")
 
 	wait := 90 * time.Second
-	// Stop before the test binary's -test.timeout. That timeout panics,
+	// Stop 30s before the test binary's -test.timeout. That timeout panics,
 	// which skips cleanup and hides this test's failure message.
-	if d, ok := t.Deadline(); ok && time.Until(d)-30*time.Second < wait {
-		wait = time.Until(d) - 30*time.Second
+	if d, ok := t.Deadline(); ok {
+		wait = min(wait, time.Until(d)-30*time.Second)
 	}
 
 	// The provisioner runs a cleanup pod to remove the folder, then deletes the PV.
