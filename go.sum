@@ -661,8 +661,8 @@ github.com/redis/go-redis/v9 v9.23.0 h1:/TTVdJa8BRNsybwwGGnmiYktHNlUXtbOQxlWpHBP
 github.com/redis/go-redis/v9 v9.23.0/go.mod h1:EWP2UUk+XDaI1s5nQB5mablZN6vccXlmBQTyfnF87D0=
 github.com/replicatedhq/kotskinds v0.1.0 h1:FkFAExFH+kfDLXV2fZFVNtdXR02GkpDAGlUcoBcsjdU=
 github.com/replicatedhq/kotskinds v0.1.0/go.mod h1:8sswH8+cIoOVQdFtUfzOri+SEHIKw8YYwJvGOG9yYgI=
-github.com/replicatedhq/troubleshoot v0.135.1 h1:hqxEfLcm0/1qqKoFBqvNOujEx9ZbA34Kcf/WHlERx60=
-github.com/replicatedhq/troubleshoot v0.135.1/go.mod h1:3FLK0zZ5Lz1beVb9LUNm3X7N+CUYLNsad8HJWezcqYY=
+github.com/replicatedhq/troubleshoot v0.135.2 h1:IcUIV5dzbNVtFgVgi7o9t4Cqq6lshadwojp+VbaHvs4=
+github.com/replicatedhq/troubleshoot v0.135.2/go.mod h1:3FLK0zZ5Lz1beVb9LUNm3X7N+CUYLNsad8HJWezcqYY=
 github.com/rivo/uniseg v0.4.7 h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
 github.com/rivo/uniseg v0.4.7/go.mod h1:FN3SvrM+Zdj16jyLfmOkMNblXMcoc8DfTHruCPUcx88=
 github.com/robfig/cron/v3 v3.0.1 h1:WdRxkvbJztn8LMz/QEvLN5sBU+xKpSqwwUO1Pjr4qDs=
