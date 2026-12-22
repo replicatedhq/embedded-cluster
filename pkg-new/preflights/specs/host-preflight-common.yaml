@@ -337,7 +337,10 @@ spec:
         outcomes:
           - fail:
               when: 'false'
-              message: cgroup v1 is not supported for Kubernetes 1.35 and later. Upgrade your operating system to one that uses cgroup v2.
+              message: >-
+                Kubernetes 1.35 and later require cgroup v2. Enable cgroup v2 and
+                reboot (for example, set systemd.unified_cgroup_hierarchy=1 on
+                Enterprise Linux 8). For kernels older than 4.5, upgrade the operating system.
           - pass:
               when: 'true'
               message: cgroup v2 is enabled
