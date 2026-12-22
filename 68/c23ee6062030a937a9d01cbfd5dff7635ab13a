@@ -1,0 +1,30 @@
+operator/pkg/cli/upgrade.go
+  s_6a3a1510bfac52::t_ee2290b0e83a29 9,13,58-62
+  s_6a3a1510bfac52::t_20a00d30a1a866 63
+pkg-new/preflights/specs/host-preflight-common.yaml
+  s_6a3a1510bfac52::t_ee2290b0e83a29 340-343
+pkg-new/preflights/cgroups.go
+  s_6a3a1510bfac52::t_8b536999fe47b6 1-21,24-60,62-63,69-70,72,74-96,98-133
+  s_6a3a1510bfac52::t_57cdc4ca6db00e 22-23,61,64-68,71,73,97
+operator/pkg/cli/upgrade_test.go
+  s_6a3a1510bfac52::t_a32208d79eb090 1-3,11,17-19,24,51-56,62
+  s_6a3a1510bfac52::t_6901017b917996 4-10,12-16,20-23,25-50,57-61
+pkg-new/preflights/cgroups_test.go
+  s_6a3a1510bfac52::t_11e2077368ab02 1-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "68c23ee6062030a937a9d01cbfd5dff7635ab13a",
+  "prompts": {},
+  "sessions": {
+    "s_6a3a1510bfac52": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-3ba7-7712-b0ad-9ac96d5a1945",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}
