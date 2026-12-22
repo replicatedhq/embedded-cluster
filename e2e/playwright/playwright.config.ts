@@ -16,6 +16,10 @@ export default defineConfig({
     ['line'],
     ['html', { open: 'never' }],
   ],
+  /* CMX ingress can stall admin-console asset requests for minutes and outlast
+     the in-test login retries; retrying the whole test in CI gets a fresh page
+     and a full timeout budget. Local runs stay strict. */
+  retries: process.env.CI ? 2 : 0,
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
