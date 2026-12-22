@@ -241,7 +241,7 @@ func kindNodeGetExposedPorts(t *testing.T, name string) KindExposedPorts {
 
 func waitForDefaultServiceAccount(t *testing.T, kubeconfig string, timeout time.Duration) {
 	t.Logf("waiting for default service account to be ready")
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	ctx, cancel := waitContext(t, timeout)
 	defer cancel()
 	err := wait.PollUntilContextCancel(ctx, 2*time.Second, true, func(ctx context.Context) (bool, error) {
 		cmd := exec.Command("kubectl", "--kubeconfig", kubeconfig, "get", "serviceaccount", "default", "-n", "default")
