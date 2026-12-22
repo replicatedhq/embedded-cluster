@@ -12,7 +12,20 @@ export const login = async (page: Page, password = 'password') => {
       await expect(page.locator('#app')).not.toContainText('Log in', { timeout: 10 * 1000 });
       return;
     } catch (error) {
-      if (!(error instanceof errors.TimeoutError) || attempt === 3) {
+      if (!(error instanceof errors.TimeoutError)) {
+        throw error;
+      }
+      // A slow-but-successful login can time out the #app assertion while the
+      // session is already authenticated; reloading would then never show the
+      // password form again. Accept the authenticated state instead.
+      const appText = await page
+        .locator('#app')
+        .innerText({ timeout: 5_000 })
+        .catch(() => 'Log in');
+      if (!appText.includes('Log in')) {
+        return;
+      }
+      if (attempt === 3) {
         throw error;
       }
       console.log(`login timed out (attempt ${attempt}/3), reloading`);
