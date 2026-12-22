@@ -40,7 +40,7 @@ require (
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
-	github.com/urfave/cli/v3 v3.15.2
+	github.com/urfave/cli/v3 v3.16.1
 	github.com/vmware-tanzu/velero v1.18.4
 	go.podman.io/image/v5 v5.42.1
 	go.uber.org/multierr v1.11.0
