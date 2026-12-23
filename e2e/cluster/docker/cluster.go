@@ -2,6 +2,7 @@ package docker
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
@@ -127,13 +128,33 @@ func (c *Cluster) SetupPlaywright(envs ...map[string]string) error {
 	if err != nil {
 		return fmt.Errorf("fail to bypass kurl-proxy: %v: %s", err, string(stderr))
 	}
-	c.t.Logf("%s: installing playwright", time.Now().Format(time.RFC3339))
-	cmd := exec.Command("sh", "-c", "cd playwright && npm ci && npx playwright install --with-deps")
-	out, err := cmd.CombinedOutput()
-	if err != nil {
+
+	return c.NPMInstallPlaywright()
+}
+
+// playwrightInstallTimeout bounds each host-side playwright install attempt.
+// A stalled npm download must fail fast and visibly instead of silently
+// consuming the test binary's timeout budget (observed on a CMX runner: a
+// ~57m stall ended in the 70m go-test panic).
+const playwrightInstallTimeout = 10 * time.Minute
+
+func (c *Cluster) NPMInstallPlaywright() error {
+	for attempt := 1; attempt <= 3; attempt++ {
+		c.t.Logf("%s: installing playwright (attempt %d/3)", time.Now().Format(time.RFC3339), attempt)
+		ctx, cancel := context.WithTimeout(context.Background(), playwrightInstallTimeout)
+		cmd := exec.CommandContext(ctx, "sh", "-c", "cd playwright && npm ci && npx playwright install --with-deps")
+		out, err := cmd.CombinedOutput()
+		cancel()
+		if err == nil {
+			return nil
+		}
+		if ctx.Err() == context.DeadlineExceeded && attempt < 3 {
+			c.t.Logf("playwright install attempt %d/3 timed out after %s, retrying", attempt, playwrightInstallTimeout)
+			continue
+		}
 		return fmt.Errorf("fail to install playwright: %v: %s", err, string(out))
 	}
-	return nil
+	return fmt.Errorf("fail to install playwright: attempts exhausted")
 }
 
 func (c *Cluster) RunPlaywrightTest(testName string, args ...string) (string, string, error) {
