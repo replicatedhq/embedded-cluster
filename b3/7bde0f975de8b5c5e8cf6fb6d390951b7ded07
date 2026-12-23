@@ -1,0 +1,30 @@
+cmd/installer/kotscli/kotscli_test.go
+  s_6a3a1510bfac52::t_33cc02d66ef59a 10-17
+cmd/installer/cli/restore_test.go
+  s_6a3a1510bfac52::t_33cc02d66ef59a 19,29-40
+  s_6a3a1510bfac52::t_1196e46ed056bb 41
+cmd/installer/cli/restore.go
+  s_6a3a1510bfac52::t_b91cf3988047f2 987-988
+  s_6a3a1510bfac52::t_33cc02d66ef59a 460,990,2010,2017-2020,2029
+  s_6a3a1510bfac52::t_8644edfc096941 2011-2016
+  s_6a3a1510bfac52::t_7980d9cefd4290 2021-2028
+cmd/installer/kotscli/kotscli.go
+  s_6a3a1510bfac52::t_8644edfc096941 189-195
+  s_6a3a1510bfac52::t_33cc02d66ef59a 188,198-199,217-220,222-230,235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b37bde0f975de8b5c5e8cf6fb6d390951b7ded07",
+  "prompts": {},
+  "sessions": {
+    "s_6a3a1510bfac52": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-3ba7-7712-b0ad-9ac96d5a1945",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mikhail Swift <mikhail@replicated.com>"
+    }
+  }
+}
