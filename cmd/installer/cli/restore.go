@@ -457,15 +457,7 @@ func runRestoreStepNew(ctx context.Context, appSlug, appTitle string, flags inst
 	}
 
 	logrus.Debugf("configuring velero backup storage location")
-	if err := kotscli.VeleroConfigureOtherS3(kotscli.VeleroConfigureOtherS3Options{
-		Endpoint:        s3Store.endpoint,
-		Region:          s3Store.region,
-		Bucket:          s3Store.bucket,
-		Path:            s3Store.prefix,
-		AccessKeyID:     s3Store.accessKeyID,
-		SecretAccessKey: s3Store.secretAccessKey,
-		Namespace:       kotsadmNamespace,
-	}); err != nil {
+	if err := kotscli.VeleroConfigureOtherS3(s3Store.kotsOptions(kotsadmNamespace)); err != nil {
 		return err
 	}
 
@@ -992,9 +984,10 @@ func runRestoreApp(ctx context.Context, backupToRestore *disasterrecovery.Replic
 	return nil
 }
 
-// addS3Flags adds the s3 flags to the restore command. These flags are used only for ease of
-// development and are marked as hidden for now.
+// addS3Flags exposes the checksum option and keeps the flags that bypass
+// interactive storage prompts hidden for development.
 func addS3Flags(cmd *cobra.Command, store *s3BackupStore) {
+	cmd.Flags().BoolVar(&store.disableChecksums, "s3-disable-checksums", false, "Disable upload checksums for S3-compatible storage that does not support them")
 	cmd.Flags().StringVar(&store.endpoint, "s3-endpoint", "", "S3 endpoint")
 	if err := cmd.Flags().MarkHidden("s3-endpoint"); err != nil {
 		panic(err)
@@ -2014,12 +2007,26 @@ func getRuntimeConfigFromInstallation(ctx context.Context) (*ecv1beta1.RuntimeCo
 var resourceModifiersYAML string
 
 type s3BackupStore struct {
-	endpoint        string
-	region          string
-	bucket          string
-	prefix          string
-	accessKeyID     string
-	secretAccessKey string
+	disableChecksums bool
+	endpoint         string
+	region           string
+	bucket           string
+	prefix           string
+	accessKeyID      string
+	secretAccessKey  string
+}
+
+func (s s3BackupStore) kotsOptions(namespace string) kotscli.VeleroConfigureOtherS3Options {
+	return kotscli.VeleroConfigureOtherS3Options{
+		Endpoint:         s.endpoint,
+		Region:           s.region,
+		Bucket:           s.bucket,
+		Path:             s.prefix,
+		AccessKeyID:      s.accessKeyID,
+		SecretAccessKey:  s.secretAccessKey,
+		Namespace:        namespace,
+		DisableChecksums: s.disableChecksums,
+	}
 }
 
 type disasterRecoveryComponent string
