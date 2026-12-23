@@ -11,7 +11,7 @@ import (
 
 	"github.com/distribution/reference"
 	ecv1beta1 "github.com/replicatedhq/embedded-cluster/kinds/apis/v1beta1"
-	"gopkg.in/yaml.v2"
+	"gopkg.in/yaml.v3"
 	k8syaml "sigs.k8s.io/yaml"
 )
 
@@ -182,7 +182,7 @@ func (v *Validator) ValidateFile(path string) (*ValidationResult, error) {
 func (v *Validator) validateYAMLSyntax(data []byte) error {
 	reader := bytes.NewReader(data)
 	decoder := yaml.NewDecoder(reader)
-	decoder.SetStrict(true) // Catches duplicate keys, wrong types, etc.
+	// yaml.v3 rejects duplicate mapping keys by default, so no strict opt-in is needed.
 
 	for {
 		var doc interface{}
