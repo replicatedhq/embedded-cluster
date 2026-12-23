@@ -6,9 +6,11 @@ import (
 	"os"
 
 	ecv1beta1 "github.com/replicatedhq/embedded-cluster/kinds/apis/v1beta1"
+	"github.com/replicatedhq/embedded-cluster/pkg-new/preflights"
 	"github.com/replicatedhq/embedded-cluster/pkg-new/upgrade"
 	"github.com/replicatedhq/embedded-cluster/pkg/kubeutils"
 	"github.com/replicatedhq/embedded-cluster/pkg/runtimeconfig"
+	"github.com/replicatedhq/embedded-cluster/pkg/versions"
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
 	"k8s.io/apimachinery/pkg/runtime"
@@ -52,6 +54,12 @@ func UpgradeCmd() *cobra.Command {
 				"installation": installation.Name,
 				"k0s_version":  installation.Spec.Config.Version,
 			}).Info("Preparing upgrade")
+
+			// KOTS runs the target release's operator. Check before creating the
+			// Installation, which also updates the CRD and obsoletes earlier installs.
+			if err := preflights.CheckNodeCgroups(cmd.Context(), versions.K0sVersion); err != nil {
+				return fmt.Errorf("upgrade cgroup check: %w", err)
+			}
 
 			// create the installation object so that kotsadm can immediately find it and watch it for the upgrade process
 			err = upgrade.CreateInstallation(cmd.Context(), cli, installation, logger)
