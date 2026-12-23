@@ -9,8 +9,8 @@ images:
     calico-cni:
         repo: proxy.replicated.com/library/calico-cni
         tag:
-            amd64: v3.32.4-amd64@sha256:8a414b5f9fd85f973d58a19a544ae4cd63e6d1213fe403758667ca68cdc71310
-            arm64: v3.32.4-arm64@sha256:ebdc51423238335c4920e9416fdabd085fd095756835ae9a725657c75f72a088
+            amd64: v3.32.4-amd64@sha256:61eeaffc05697eff648b103b99bfa4bb6a5c2a4f5766fb9b03fcefc604ebc917
+            arm64: v3.32.4-arm64@sha256:4d5ce867d6de031f3ffcfcc4ee6866e6b3a3955aa16f53db13ff2f8c968353ca
     calico-kube-controllers:
         repo: proxy.replicated.com/library/calico-kube-controllers
         tag:
