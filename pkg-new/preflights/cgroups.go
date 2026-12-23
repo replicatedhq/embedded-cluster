@@ -40,9 +40,11 @@ func CheckNodeCgroups(ctx context.Context, k0sVersion string) error {
 }
 
 func checkNodeCgroups(ctx context.Context, client corev1.CoreV1Interface) error {
-	ctx, cancel := context.WithTimeout(ctx, time.Minute)
-	defer cancel()
-	nodes, err := client.Nodes().List(ctx, metav1.ListOptions{})
+	// Bound the list request separately. Each kubelet request has its own
+	// timeout, so larger clusters can take longer to check.
+	listCtx, cancel := context.WithTimeout(ctx, time.Minute)
+	nodes, err := client.Nodes().List(listCtx, metav1.ListOptions{})
+	cancel()
 	if err != nil {
 		return fmt.Errorf("list nodes for cgroup check: %w", err)
 	}

@@ -7,11 +7,14 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"testing/synctest"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/client-go/kubernetes/typed/core/v1"
 	"k8s.io/client-go/rest"
+	"k8s.io/client-go/rest/fake"
 )
 
 func TestParseCgroupVersion(t *testing.T) {
@@ -86,6 +89,42 @@ func TestCheckNodeCgroups(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestCheckNodeCgroupsSlowCluster(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		// Five workers take 64 seconds to check 80 healthy nodes at four seconds each.
+		const nodeCount = 80
+		var checked atomic.Int32
+		httpClient := fake.CreateHTTPClient(func(r *http.Request) (*http.Response, error) {
+			w := httptest.NewRecorder()
+			deadline, ok := r.Context().Deadline()
+			assert.True(t, ok)
+			if r.URL.Path == "/api/v1/nodes" {
+				assert.Equal(t, time.Minute, time.Until(deadline))
+				items := make([]string, nodeCount)
+				for i := range items {
+					items[i] = fmt.Sprintf(`{"metadata":{"name":"node-%d"}}`, i)
+				}
+				w.Header().Set("Content-Type", "application/json")
+				fmt.Fprintf(w, `{"kind":"NodeList","apiVersion":"v1","items":[%s]}`, strings.Join(items, ","))
+			} else {
+				assert.Equal(t, 5*time.Second, time.Until(deadline))
+				select {
+				case <-r.Context().Done():
+					return nil, r.Context().Err()
+				case <-time.After(4 * time.Second):
+					checked.Add(1)
+					fmt.Fprintln(w, "kubelet_cgroup_version 2")
+				}
+			}
+			return w.Result(), nil
+		})
+		client, err := corev1.NewForConfigAndClient(&rest.Config{Host: "https://test"}, httpClient)
+		require.NoError(t, err)
+		require.NoError(t, checkNodeCgroups(t.Context(), client))
+		assert.EqualValues(t, nodeCount, checked.Load())
+	})
 }
 
 func TestNodeCgroupVersionRetriesUnavailableKubelet(t *testing.T) {
