@@ -10,6 +10,13 @@ function update_go_dependencies() {
     make go.mod
 }
 
+# Restores every go.mod and go.sum, the root ones included. The pathspec is
+# quoted so git expands it: an unquoted **/go.mod is expanded by bash, which
+# without globstar matches only files one directory deep and skips the root.
+function reset_go_dependencies() {
+    git checkout -- ':(glob)**/go.mod' ':(glob)**/go.sum'
+}
+
 function update_k0s_metadata() {
     # if the metadata file for the minor version does not exist, copy it from the previous minor version
     if [ ! -f "./pkg/config/static/metadata-1_${K0S_MINOR_VERSION}.yaml" ]; then
@@ -39,16 +46,14 @@ function main() {
     update_go_dependencies
     update_k0s_metadata
 
-    # reset go.mod and go.sum
-    git checkout -- **/go.mod **/go.sum
+    reset_go_dependencies
 
     # substitute images for the major.minor version minus 1
     export K0S_MINOR_VERSION="$minor_version_minus_1"
     update_go_dependencies
     update_k0s_metadata
 
-    # reset go.mod and go.sum
-    git checkout -- **/go.mod **/go.sum
+    reset_go_dependencies
 
     # substitute images for the current major.minor version
     export K0S_MINOR_VERSION="$minor_version"
