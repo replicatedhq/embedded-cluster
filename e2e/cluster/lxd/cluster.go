@@ -193,6 +193,17 @@ func Run(ctx context.Context, t *testing.T, cmd Command) error {
 	}
 	if err := op.WaitContext(ctx); err != nil {
 		<-done
+		// The operation listener websocket can drop even after the command
+		// ran to completion (e.g. "websocket: close 1006 (abnormal
+		// closure)"). Re-read the operation over HTTP: a finished, successful
+		// exec must not fail the test over a lost events stream.
+		if refreshErr := op.Refresh(); refreshErr == nil {
+			if opAPI := op.Get(); opAPI.Err == "" && opAPI.StatusCode.IsFinal() {
+				if result, ok := opAPI.Metadata["return"]; ok && result == float64(0) {
+					return nil
+				}
+			}
+		}
 		return err
 	}
 	<-done

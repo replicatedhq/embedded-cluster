@@ -1,4 +1,4 @@
-import { test, expect, Page, FrameLocator } from '@playwright/test';
+import { test, expect, Page, FrameLocator, errors } from '@playwright/test';
 import { login, vaidateAppAndClusterReady } from '../shared';
 
 test('deploy upgrade', async ({ page }) => {
@@ -10,11 +10,27 @@ test('deploy upgrade', async ({ page }) => {
 
 async function runDeployUpgradeWithRetry(page: Page, maxRetries = 3) {
   for (let i = 0; i < maxRetries; i++) {
-    await initiateUpgrade(page);
-    const iframe = page.frameLocator('#upgrade-service-iframe');
-    await fillConfigForm(iframe);
-    await handlePreflightChecks(iframe);
-    await deployUpgrade(iframe);
+    try {
+      await initiateUpgrade(page);
+      const iframe = page.frameLocator('#upgrade-service-iframe');
+      await fillConfigForm(iframe);
+      await handlePreflightChecks(iframe);
+      await deployUpgrade(iframe);
+    } catch (e) {
+      // Admin console assets served through the CMX ingress can stall, leaving a
+      // step's elements forever missing (the same flake class login() retries
+      // around): action timeouts throw TimeoutError, stalled expect() assertions
+      // throw an Error whose message starts with 'expect('. Nothing has been
+      // deployed yet, so it is safe to restart the flow, which reloads.
+      const stalled = e instanceof errors.TimeoutError ||
+        (e instanceof Error && e.message.startsWith('expect('));
+      if (stalled && i < maxRetries - 1) {
+        console.log(`deploy upgrade step stalled (attempt ${i + 1}/${maxRetries}), retrying the flow`);
+        continue;
+      }
+      throw e;
+    }
+
     await waitForClusterUpdate(page);
 
     // Check for the transient "Upgrade failed" modal (e.g. 404 on binary download)
