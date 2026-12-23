@@ -11,10 +11,10 @@ images:
     openebs-linux-utils:
         repo: proxy.replicated.com/library/openebs-linux-utils
         tag:
-            amd64: 4.6.0-amd64@sha256:b901e711e1df3f8d781fc01290aa87c5dd28b1e3270fb08ce520a93b92b9313d
-            arm64: 4.6.0-arm64@sha256:726fb16258859841b699370e73a42375561fcb60c0c709fe7c3213967172c0ce
+            amd64: 4.6.0-amd64@sha256:dbaed334de56cb82812ffeaa50f2e73910bf1ee6729d97c4ded18a20737623ec
+            arm64: 4.6.0-arm64@sha256:c9b44ce4848826e87076c98874908eabe6ccb0a0a97a1042696985a0e4398624
     openebs-provisioner-localpv:
         repo: proxy.replicated.com/library/openebs-provisioner-localpv
         tag:
-            amd64: 4.6.0-amd64@sha256:0b6c787d97565c6c567e1feea046988211e1a601627978e18d611bd2f03b8168
-            arm64: 4.6.0-arm64@sha256:5983ab311289ac96a422d86fc5c01ca25d0d45fe1db8e0c735a3a889b54306b6
+            amd64: 4.6.0-amd64@sha256:058869353066a1f9a114c828a2f766ed98c261bc3add6c274209183467f59e91
+            arm64: 4.6.0-arm64@sha256:7de5ac2d2bf4b80b7f1a0a72bd380e4f365aedbcc9019c2b3940a1aab71fcb48
