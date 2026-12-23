@@ -13,7 +13,7 @@ import (
 
 	"github.com/Masterminds/semver/v3"
 	"github.com/distribution/reference"
-	"github.com/google/go-github/v62/github"
+	"github.com/google/go-github/v93/github"
 	"github.com/replicatedhq/embedded-cluster/pkg/helm"
 	"github.com/replicatedhq/embedded-cluster/pkg/release"
 	"github.com/sirupsen/logrus"
@@ -88,10 +88,20 @@ func latestMinorConstraint(s *semver.Version) string {
 
 type filterFn func(string) bool
 
-func GetGitHubRelease(ctx context.Context, owner, repo string, filter filterFn) (string, error) {
-	client := github.NewClient(nil)
+// newGitHubClient creates a GitHub API client, authenticating with the
+// GH_TOKEN environment variable when it is set.
+func newGitHubClient() (*github.Client, error) {
+	var opts []github.ClientOptionsFunc
 	if token := os.Getenv("GH_TOKEN"); token != "" {
-		client = client.WithAuthToken(token)
+		opts = append(opts, github.WithAuthToken(token))
+	}
+	return github.NewClient(opts...)
+}
+
+func GetGitHubRelease(ctx context.Context, owner, repo string, filter filterFn) (string, error) {
+	client, err := newGitHubClient()
+	if err != nil {
+		return "", fmt.Errorf("new github client: %w", err)
 	}
 	releases, _, err := client.Repositories.ListReleases(
 		ctx, owner, repo, &github.ListOptions{},
@@ -110,9 +120,9 @@ func GetGitHubRelease(ctx context.Context, owner, repo string, filter filterFn) 
 
 // GetLatestGitHubTag returns the latest tag from a GitHub repository.
 func GetLatestGitHubTag(ctx context.Context, owner, repo string) (string, error) {
-	client := github.NewClient(nil)
-	if token := os.Getenv("GH_TOKEN"); token != "" {
-		client = client.WithAuthToken(token)
+	client, err := newGitHubClient()
+	if err != nil {
+		return "", fmt.Errorf("new github client: %w", err)
 	}
 	tags, _, err := client.Repositories.ListTags(ctx, owner, repo, &github.ListOptions{})
 	if err != nil {
@@ -128,9 +138,9 @@ func GetLatestGitHubTag(ctx context.Context, owner, repo string) (string, error)
 // this is not quite the same as the latest tag from the kots-helm repository, as github
 // will list "v1.124.12" as being newer than "v1.124.12-build.0" and it is not in our usage.
 func GetLatestKotsHelmTag(ctx context.Context) (string, error) {
-	client := github.NewClient(nil)
-	if token := os.Getenv("GH_TOKEN"); token != "" {
-		client = client.WithAuthToken(token)
+	client, err := newGitHubClient()
+	if err != nil {
+		return "", fmt.Errorf("new github client: %w", err)
 	}
 	tags, _, err := client.Repositories.ListTags(ctx, "replicatedhq", "kots-helm", &github.ListOptions{PerPage: 100})
 	if err != nil {
@@ -165,9 +175,9 @@ func GetLatestKotsHelmTag(ctx context.Context) (string, error) {
 // GetGreatestGitHubTag returns the greatest non-prerelease semver tag from a GitHub repository
 // that matches the provided constraints.
 func GetGreatestGitHubTag(ctx context.Context, owner, repo string, constraints *semver.Constraints) (string, error) {
-	client := github.NewClient(nil)
-	if token := os.Getenv("GH_TOKEN"); token != "" {
-		client = client.WithAuthToken(token)
+	client, err := newGitHubClient()
+	if err != nil {
+		return "", fmt.Errorf("new github client: %w", err)
 	}
 	tags, _, err := client.Repositories.ListTags(ctx, owner, repo, &github.ListOptions{PerPage: 100})
 	if err != nil {
