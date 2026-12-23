@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { login } from '../shared';
 
 test('get join worker commands', async ({ page }) => {
+  test.setTimeout(5 * 60 * 1000); // 5 minutes; login retries can exceed the default 30s
   await login(page);
   await page.locator('.NavItem').getByText('Cluster Management', { exact: true }).click();
   await page.getByRole('button', { name: 'Add node', exact: true }).click();
