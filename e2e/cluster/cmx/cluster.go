@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"testing"
 	"time"
 )
@@ -477,17 +478,33 @@ func (c *Cluster) BypassKurlProxy(envs ...map[string]string) error {
 // runner ended in the 70m go-test panic).
 const playwrightInstallTimeout = 10 * time.Minute
 
+// playwrightInstallKillGrace bounds how long the install wait may block on
+// output pipes held open by orphaned npm/npx children after the context
+// deadline has killed the shell, so the 10m deadline actually holds.
+const playwrightInstallKillGrace = 10 * time.Second
+
 func (c *Cluster) NPMInstallPlaywright(envs ...map[string]string) error {
 	for attempt := 1; attempt <= 3; attempt++ {
 		c.t.Logf("%s: installing playwright (attempt %d/3)", time.Now().Format(time.RFC3339), attempt)
 		ctx, cancel := context.WithTimeout(context.Background(), playwrightInstallTimeout)
 		cmd := exec.CommandContext(ctx, "sh", "-c", "cd playwright && npm ci && npx playwright install --with-deps")
+		// Run the install in its own process group: the context deadline
+		// otherwise kills only sh, leaving forked npm/npx children holding
+		// the output pipes open (and running) past the deadline.
+		cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+		cmd.WaitDelay = playwrightInstallKillGrace
 		output, err := cmd.CombinedOutput()
+		timedOut := ctx.Err() == context.DeadlineExceeded
 		cancel()
+		if err != nil && cmd.Process != nil {
+			// Kill any orphaned npm/npx from this attempt so a retry cannot
+			// race it over node_modules. ESRCH (empty group) is ignored.
+			_ = syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
+		}
 		if err == nil {
 			return nil
 		}
-		if ctx.Err() == context.DeadlineExceeded && attempt < 3 {
+		if timedOut && attempt < 3 {
 			c.t.Logf("playwright install attempt %d/3 timed out after %s, retrying", attempt, playwrightInstallTimeout)
 			continue
 		}
