@@ -14,9 +14,9 @@ import (
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/pflag"
 	"go.yaml.in/yaml/v3"
-	helmcli "helm.sh/helm/v3/pkg/cli"
-	"helm.sh/helm/v3/pkg/repo"
 	chart "helm.sh/helm/v4/pkg/chart/v2"
+	helmcli "helm.sh/helm/v4/pkg/cli"
+	"helm.sh/helm/v4/pkg/repo/v1"
 	k8syaml "sigs.k8s.io/yaml"
 )
 
@@ -108,7 +108,7 @@ func (h *HelmClient) AddRepo(ctx context.Context, r *repo.Entry) error {
 	if r.Password != "" {
 		args = append(args, "--password", r.Password)
 	}
-	if r.InsecureSkipTLSverify {
+	if r.InsecureSkipTLSVerify {
 		args = append(args, "--insecure-skip-tls-verify")
 	}
 	if r.PassCredentialsAll {
