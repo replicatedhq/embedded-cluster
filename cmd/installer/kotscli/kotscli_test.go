@@ -7,6 +7,14 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestVeleroConfigureOtherS3Checksums(t *testing.T) {
+	opts := VeleroConfigureOtherS3Options{Path: "prefix"}
+	require.NotContains(t, opts.args(), "--disable-checksums")
+	opts.DisableChecksums = true
+	require.Contains(t, opts.args(), "--disable-checksums")
+	require.Contains(t, opts.args(), "prefix")
+}
+
 func Test_getLastDeployedAppVersion(t *testing.T) {
 	tests := []struct {
 		name     string

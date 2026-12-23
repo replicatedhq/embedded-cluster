@@ -185,23 +185,18 @@ func AirgapUpdate(opts AirgapUpdateOptions) error {
 }
 
 type VeleroConfigureOtherS3Options struct {
-	Endpoint        string
-	Region          string
-	Bucket          string
-	Path            string
-	AccessKeyID     string
-	SecretAccessKey string
-	Namespace       string
+	DisableChecksums bool
+	Endpoint         string
+	Region           string
+	Bucket           string
+	Path             string
+	AccessKeyID      string
+	SecretAccessKey  string
+	Namespace        string
 }
 
-func VeleroConfigureOtherS3(opts VeleroConfigureOtherS3Options) error {
-	kotsBinPath, err := goods.InternalBinary("kubectl-kots")
-	if err != nil {
-		return fmt.Errorf("unable to materialize kubectl-kots binary: %w", err)
-	}
-	defer os.Remove(kotsBinPath)
-
-	veleroConfigureOtherS3Args := []string{
+func (opts VeleroConfigureOtherS3Options) args() []string {
+	args := []string{
 		"velero",
 		"configure-other-s3",
 		"--endpoint",
@@ -219,13 +214,25 @@ func VeleroConfigureOtherS3(opts VeleroConfigureOtherS3Options) error {
 		"--skip-validation",
 	}
 	if opts.Path != "" {
-		veleroConfigureOtherS3Args = append(veleroConfigureOtherS3Args, "--path", opts.Path)
+		args = append(args, "--path", opts.Path)
 	}
+	if opts.DisableChecksums {
+		args = append(args, "--disable-checksums")
+	}
+	return args
+}
+
+func VeleroConfigureOtherS3(opts VeleroConfigureOtherS3Options) error {
+	kotsBinPath, err := goods.InternalBinary("kubectl-kots")
+	if err != nil {
+		return fmt.Errorf("unable to materialize kubectl-kots binary: %w", err)
+	}
+	defer os.Remove(kotsBinPath)
 
 	loading := spinner.Start()
 	loading.Infof("Configuring backup storage location")
 
-	if _, err := helpers.RunCommand(kotsBinPath, veleroConfigureOtherS3Args...); err != nil {
+	if _, err := helpers.RunCommand(kotsBinPath, opts.args()...); err != nil {
 		loading.ErrorClosef("Failed to configure backup storage location")
 		return fmt.Errorf("unable to configure s3: %w", err)
 	}

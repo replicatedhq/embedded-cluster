@@ -16,6 +16,7 @@ import (
 	"github.com/replicatedhq/embedded-cluster/pkg/kubeutils"
 	"github.com/replicatedhq/embedded-cluster/pkg/release"
 	"github.com/replicatedhq/embedded-cluster/pkg/runtimeconfig"
+	"github.com/spf13/cobra"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	velerov1 "github.com/vmware-tanzu/velero/pkg/apis/velero/v1"
@@ -24,6 +25,19 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
+
+func TestRestoreS3DisableChecksums(t *testing.T) {
+	var store s3BackupStore
+	cmd := &cobra.Command{}
+	addS3Flags(cmd, &store)
+	require.False(t, store.kotsOptions("kotsadm").DisableChecksums)
+	require.NoError(t, cmd.ParseFlags([]string{"--s3-disable-checksums", "--s3-bucket", "backups"}))
+	opts := store.kotsOptions("kotsadm")
+	require.True(t, opts.DisableChecksums)
+	require.Equal(t, "backups", opts.Bucket)
+	require.Equal(t, "kotsadm", opts.Namespace)
+	require.False(t, s3BackupStoreHasData(&store), "still prompt for missing credentials")
+}
 
 func Test_isReplicatedBackupRestorable(t *testing.T) {
 	appendCommonAnnotations := func(annotations map[string]string) map[string]string {

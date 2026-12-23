@@ -5,24 +5,24 @@
 # $ make buildtools
 # $ output/bin/buildtools update addon <addon name>
 #
-version: 1.134.8
+version: 1.134.9
 location: oci://proxy.replicated.com/library/admin-console
 images:
     kotsadm:
         repo: proxy.replicated.com/anonymous/kotsadm/kotsadm
         tag:
-            amd64: v1.134.8-amd64@sha256:56ea0e3872e23627db0208a5f0bfe083b1f49382a28f3291cd83fa3a4e7b22cf
-            arm64: v1.134.8-arm64@sha256:8ff74416e20242852719e3ec76b0a10f9ae4d3dfee2101b1d00559d1a7f30ddc
+            amd64: v1.134.9-amd64@sha256:49ca145a5d1cde60c22d107a0fd956d88a9030c5a68ec3930abfa9b123db3c3e
+            arm64: v1.134.9-arm64@sha256:abb28be2f5b9b0d2bda48d367ffeb0df3b0d87956f7d75ad7f0b4e85ec0a4a45
     kotsadm-migrations:
         repo: proxy.replicated.com/anonymous/kotsadm/kotsadm-migrations
         tag:
-            amd64: v1.134.8-amd64@sha256:08c14846a197e6396ad7aa6f05a0b4266936b76d3b65b14a937b07f69f9e5995
-            arm64: v1.134.8-arm64@sha256:de966d69816fce335bc98a3229582e19a8ba10067f64b35128f34f4894a65de1
+            amd64: v1.134.9-amd64@sha256:e45905675d9622352f20220238b8358d57de4d18eb508b9590001c01fa0b27c0
+            arm64: v1.134.9-arm64@sha256:81ddba1fd1bc500e4c78e0fea6dac8b0af028b709a0897a084d325d363a8cb2f
     kurl-proxy:
         repo: proxy.replicated.com/anonymous/kotsadm/kurl-proxy
         tag:
-            amd64: v1.134.8-amd64@sha256:c0a01aee12416454760e02c029d2837679a699ab571441b539906c5ff1bb2157
-            arm64: v1.134.8-arm64@sha256:6eb88b6e370401f7540b94fb1bef7444e7df17587ca71721f92984cceba209a8
+            amd64: v1.134.9-amd64@sha256:bcb63ef372e10f321b46db2f12b8a05aa728dad81376f5bc5d360d6cd5a69e83
+            arm64: v1.134.9-arm64@sha256:d02fd383040d91712bc24f17c384ca86e4951b1768584c79b938744d71bc429c
     rqlite:
         repo: proxy.replicated.com/anonymous/kotsadm/rqlite
         tag:
