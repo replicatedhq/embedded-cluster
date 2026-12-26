@@ -228,9 +228,12 @@ upgrade-release: check-env-EC_VERSION check-env-APP_VERSION
 
 .PHONY: go.mod
 go.mod: Makefile
-	(cd kinds && go mod edit -require=github.com/k0sproject/k0s@$(K0S_GO_VERSION) && go mod tidy)
+	(cd kinds && go mod edit -require=github.com/k0sproject/k0s@$(K0S_GO_VERSION) \
+		&& for i in 1 2 3; do go mod tidy && exit 0; \
+			echo "go mod tidy (kinds) attempt $$i/3 failed, retrying in $$((i*5))s"; sleep $$((i*5)); done; exit 1)
 	go mod edit -require=github.com/k0sproject/k0s@$(K0S_GO_VERSION)
-	go mod tidy
+	for i in 1 2 3; do go mod tidy && exit 0; \
+		echo "go mod tidy attempt $$i/3 failed, retrying in $$((i*5))s"; sleep $$((i*5)); done; exit 1
 
 .PHONY: crds
 crds:

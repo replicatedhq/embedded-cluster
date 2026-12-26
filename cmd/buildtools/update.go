@@ -1,13 +1,13 @@
 package main
 
 import (
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 var updateCommand = &cli.Command{
 	Name:  "update",
 	Usage: "Manage the embedded cluster components",
-	Subcommands: []*cli.Command{
+	Commands: []*cli.Command{
 		updateAddonCommand,
 		updateImagesCommand,
 	},
@@ -22,7 +22,7 @@ var updateAddonCommand = &cli.Command{
 			Usage: "Pushes the addon chart even if no new version was found",
 		},
 	},
-	Subcommands: []*cli.Command{
+	Commands: []*cli.Command{
 		updateAdminConsoleAddonCommand,
 		updateOpenEBSAddonCommand,
 		updateOperatorAddonCommand,
@@ -41,7 +41,7 @@ var updateImagesCommand = &cli.Command{
 			Usage: "The images to update (all images if unset)",
 		},
 	},
-	Subcommands: []*cli.Command{
+	Commands: []*cli.Command{
 		updateK0sImagesCommand,
 		updateOpenEBSImagesCommand,
 		updateOperatorImagesCommand,

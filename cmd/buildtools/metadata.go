@@ -13,7 +13,7 @@ import (
 	"github.com/replicatedhq/embedded-cluster/kinds/types"
 	"github.com/replicatedhq/embedded-cluster/pkg/helm"
 	"github.com/replicatedhq/embedded-cluster/pkg/helpers"
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 	"go.yaml.in/yaml/v3"
 	"helm.sh/helm/v3/pkg/repo"
 )
@@ -21,7 +21,7 @@ import (
 var metadataCommand = &cli.Command{
 	Name:  "metadata",
 	Usage: "Perform operations on the version-metadata.json file",
-	Subcommands: []*cli.Command{
+	Commands: []*cli.Command{
 		metadataExtractHelmChartImagesCommand,
 	},
 }
@@ -35,7 +35,7 @@ var metadataExtractHelmChartImagesCommand = &cli.Command{
 			Usage: "Path to the metadata file",
 		},
 	},
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		metadata, err := readMetadataFromFile(c.String("metadata-path"))
 		if err != nil {
 			return fmt.Errorf("failed to read metadata from file: %w", err)
@@ -53,7 +53,7 @@ var metadataExtractHelmChartImagesCommand = &cli.Command{
 		}
 		defer hcli.Close()
 
-		images, err := extractImagesFromHelmExtensions(c.Context, hcli, repos, charts)
+		images, err := extractImagesFromHelmExtensions(ctx, hcli, repos, charts)
 		if err != nil {
 			return fmt.Errorf("failed to extract images from helm extensions: %w", err)
 		}

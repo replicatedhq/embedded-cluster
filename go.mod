@@ -40,7 +40,7 @@ require (
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1
-	github.com/urfave/cli/v2 v2.27.7
+	github.com/urfave/cli/v3 v3.16.1
 	github.com/vmware-tanzu/velero v1.18.4
 	go.podman.io/image/v5 v5.42.1
 	go.uber.org/multierr v1.11.0
@@ -61,45 +61,6 @@ require (
 	oras.land/oras-go/v2 v2.7.1
 	sigs.k8s.io/controller-runtime v0.25.3
 	sigs.k8s.io/yaml v1.6.0
-)
-
-replace (
-	github.com/replicatedhq/embedded-cluster/kinds v0.0.0 => ./kinds
-	github.com/replicatedhq/embedded-cluster/utils v0.0.0 => ./utils
-	// k8s staging repos: replace directives don't propagate from k0s to consumers,
-	// so we must mirror k0s's replace directives here to ensure all k8s packages
-	// are at a consistent version. Keep in sync with k0s go.mod when upgrading k0s.
-	k8s.io/api => k8s.io/api v0.37.4
-	k8s.io/apiextensions-apiserver => k8s.io/apiextensions-apiserver v0.37.4
-	k8s.io/apimachinery => k8s.io/apimachinery v0.37.4
-	k8s.io/apiserver => k8s.io/apiserver v0.37.4
-	k8s.io/cli-runtime => k8s.io/cli-runtime v0.37.4
-	k8s.io/client-go => k8s.io/client-go v0.37.4
-	k8s.io/cloud-provider => k8s.io/cloud-provider v0.37.4
-	k8s.io/cluster-bootstrap => k8s.io/cluster-bootstrap v0.37.4
-	k8s.io/code-generator => k8s.io/code-generator v0.37.4
-	k8s.io/component-base => k8s.io/component-base v0.37.4
-	k8s.io/component-helpers => k8s.io/component-helpers v0.37.4
-	k8s.io/controller-manager => k8s.io/controller-manager v0.37.4
-	k8s.io/cri-api => k8s.io/cri-api v0.37.4
-	k8s.io/cri-client => k8s.io/cri-client v0.37.4
-	k8s.io/csi-translation-lib => k8s.io/csi-translation-lib v0.37.4
-	k8s.io/dynamic-resource-allocation => k8s.io/dynamic-resource-allocation v0.37.4
-	k8s.io/endpointslice => k8s.io/endpointslice v0.37.4
-	k8s.io/externaljwt => k8s.io/externaljwt v0.37.4
-	k8s.io/kms => k8s.io/kms v0.37.4
-	k8s.io/kube-aggregator => k8s.io/kube-aggregator v0.37.4
-	k8s.io/kube-controller-manager => k8s.io/kube-controller-manager v0.37.4
-	k8s.io/kube-proxy => k8s.io/kube-proxy v0.37.4
-	k8s.io/kube-scheduler => k8s.io/kube-scheduler v0.37.4
-	k8s.io/kubectl => k8s.io/kubectl v0.37.4
-	k8s.io/kubelet => k8s.io/kubelet v0.37.4
-	k8s.io/metrics => k8s.io/metrics v0.37.4
-	k8s.io/mount-utils => k8s.io/mount-utils v0.37.4
-	k8s.io/pod-security-admission => k8s.io/pod-security-admission v0.37.4
-	k8s.io/sample-apiserver => k8s.io/sample-apiserver v0.37.4
-	k8s.io/sample-cli-plugin => k8s.io/sample-cli-plugin v0.37.4
-	k8s.io/sample-controller => k8s.io/sample-controller v0.37.4
 )
 
 require (
@@ -174,7 +135,6 @@ require (
 	github.com/containers/libtrust v0.0.0-20230121012942-c1716e8a8d01 // indirect
 	github.com/containers/ocicrypt v1.3.2 // indirect
 	github.com/coreos/go-semver v0.3.1 // indirect
-	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
 	github.com/cyberphone/json-canonicalization v0.0.0-20241213102144-19d51d7fe467 // indirect
 	github.com/cyphar/filepath-securejoin v0.7.0 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
@@ -362,7 +322,6 @@ require (
 	github.com/vishvananda/netns v0.0.5 // indirect
 	github.com/x448/float16 v0.8.4 // indirect
 	github.com/xlab/treeprint v1.2.0 // indirect
-	github.com/xrash/smetrics v0.0.0-20240521201337-686a1a2994c1 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	github.com/zitadel/logging v0.7.0 // indirect
@@ -429,6 +388,45 @@ require (
 	sigs.k8s.io/kustomize/kyaml v0.21.2 // indirect
 	sigs.k8s.io/randfill v1.0.0 // indirect
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
+)
+
+replace (
+	github.com/replicatedhq/embedded-cluster/kinds v0.0.0 => ./kinds
+	github.com/replicatedhq/embedded-cluster/utils v0.0.0 => ./utils
+	// k8s staging repos: replace directives don't propagate from k0s to consumers,
+	// so we must mirror k0s's replace directives here to ensure all k8s packages
+	// are at a consistent version. Keep in sync with k0s go.mod when upgrading k0s.
+	k8s.io/api => k8s.io/api v0.37.4
+	k8s.io/apiextensions-apiserver => k8s.io/apiextensions-apiserver v0.37.4
+	k8s.io/apimachinery => k8s.io/apimachinery v0.37.4
+	k8s.io/apiserver => k8s.io/apiserver v0.37.4
+	k8s.io/cli-runtime => k8s.io/cli-runtime v0.37.4
+	k8s.io/client-go => k8s.io/client-go v0.37.4
+	k8s.io/cloud-provider => k8s.io/cloud-provider v0.37.4
+	k8s.io/cluster-bootstrap => k8s.io/cluster-bootstrap v0.37.4
+	k8s.io/code-generator => k8s.io/code-generator v0.37.4
+	k8s.io/component-base => k8s.io/component-base v0.37.4
+	k8s.io/component-helpers => k8s.io/component-helpers v0.37.4
+	k8s.io/controller-manager => k8s.io/controller-manager v0.37.4
+	k8s.io/cri-api => k8s.io/cri-api v0.37.4
+	k8s.io/cri-client => k8s.io/cri-client v0.37.4
+	k8s.io/csi-translation-lib => k8s.io/csi-translation-lib v0.37.4
+	k8s.io/dynamic-resource-allocation => k8s.io/dynamic-resource-allocation v0.37.4
+	k8s.io/endpointslice => k8s.io/endpointslice v0.37.4
+	k8s.io/externaljwt => k8s.io/externaljwt v0.37.4
+	k8s.io/kms => k8s.io/kms v0.37.4
+	k8s.io/kube-aggregator => k8s.io/kube-aggregator v0.37.4
+	k8s.io/kube-controller-manager => k8s.io/kube-controller-manager v0.37.4
+	k8s.io/kube-proxy => k8s.io/kube-proxy v0.37.4
+	k8s.io/kube-scheduler => k8s.io/kube-scheduler v0.37.4
+	k8s.io/kubectl => k8s.io/kubectl v0.37.4
+	k8s.io/kubelet => k8s.io/kubelet v0.37.4
+	k8s.io/metrics => k8s.io/metrics v0.37.4
+	k8s.io/mount-utils => k8s.io/mount-utils v0.37.4
+	k8s.io/pod-security-admission => k8s.io/pod-security-admission v0.37.4
+	k8s.io/sample-apiserver => k8s.io/sample-apiserver v0.37.4
+	k8s.io/sample-cli-plugin => k8s.io/sample-cli-plugin v0.37.4
+	k8s.io/sample-controller => k8s.io/sample-controller v0.37.4
 )
 
 replace github.com/cyphar/filepath-securejoin => github.com/cyphar/filepath-securejoin v0.5.2
