@@ -11,5 +11,5 @@ images:
     registry:
         repo: proxy.replicated.com/library/registry
         tag:
-            amd64: 3.1.2-amd64@sha256:1ca5d5119a55d89ed65f94b98f03b4b7d89259dacf8d283ad02748f70f9d0702
-            arm64: 3.1.2-arm64@sha256:8aadbe4b4e399bf64f67281e8aeb6d1d1de5c77f13147d367bd94d4d213a71b0
+            amd64: 3.1.2-amd64@sha256:7e4c270cb2e09273185cfebc814d0ee513aec8fe8c0af60e05236ba2f95456c1
+            arm64: 3.1.2-arm64@sha256:87823d4518b7e185ba434d11ae46164ed4cba4c9e1cdee4d02ad513072132d8b
