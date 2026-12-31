@@ -9,38 +9,38 @@ images:
     calico-cni:
         repo: proxy.replicated.com/library/calico-cni
         tag:
-            amd64: v3.31.7-amd64@sha256:eb8513636eca9a20896752d451cb32763cb0992cb90dc3f065dbc7a4bccd663a
-            arm64: v3.31.7-arm64@sha256:807276b4ffd3fc63e8d19628493367bcbf09d3dc0202ce4014eadf030cd13a77
+            amd64: v3.31.7-amd64@sha256:62511c6b6655de82621ec8a0fbbc03c355ebdf2350d6a8a6a4deba1094cf791b
+            arm64: v3.31.7-arm64@sha256:332e54b93ce26f93a3fab50afbbb58f9f42fcf09c8fddfe0d19fb1dfa48e55d8
     calico-kube-controllers:
         repo: proxy.replicated.com/library/calico-kube-controllers
         tag:
-            amd64: v3.31.7-amd64@sha256:8e24d3ac5ec92402639010ae58d444299570ac78b56586374350664d42ebdf9a
-            arm64: v3.31.7-arm64@sha256:0a403ac404a74eb20a5bb815294170ca2c8228cee8c2eb316b3bad3639e1cc0c
+            amd64: v3.31.7-amd64@sha256:7f3b867da306c474c85037f35af12595a3b1d8f9af720be0559a9249de6cbcd2
+            arm64: v3.31.7-arm64@sha256:0da69420e2ebbf8c88cd2a943d2ff0cfd624a30876bd4fbc5be59c44f3b07a23
     calico-node:
         repo: proxy.replicated.com/library/calico-node
         tag:
-            amd64: v3.31.7-amd64@sha256:08aa13313355947c3b667f991678060fc1e071b6373c475d801d8ecc5a194da4
-            arm64: v3.31.7-arm64@sha256:ab2e67cf0313f3e27015d7d727c75e1c240a6355aa1a07d8943c07ef78687a4f
+            amd64: v3.31.7-amd64@sha256:0820d5bbef0dad65a3f2366c21f50049a4570ca51cce1fa83ee11daefc4e4505
+            arm64: v3.31.7-arm64@sha256:e7b08f62d747c606554bcd6c0c70eacab3e2589708d1f6b05d2946bd4b6e3c1c
     coredns:
         repo: proxy.replicated.com/library/coredns
         tag:
-            amd64: 1.15.0-amd64@sha256:f14ddf80d0242166f76ccf259f726f5ea69410b31d41093717f6db92386e368b
-            arm64: 1.15.0-arm64@sha256:efabe29216f44d3fac555142ee0ac05c3695ff4d5a50ede4b46b181da446b35c
+            amd64: 1.15.0-amd64@sha256:b58941afb3b7358b7908de8853c9443bcc15b3e3a16b40f8cb3c971e61c8f43a
+            arm64: 1.15.0-arm64@sha256:4c96a4964a9176c8c0df3f9486850f42de6b8bc2dc84a7a8f6121769b12d3dae
     envoy-distroless:
         repo: proxy.replicated.com/library/envoy
         tag:
-            amd64: v1.37.6-amd64@sha256:7e03bc8489d184023d69476574ebf1f54b73cd9c5e4e6a6a0d443ca3805543c1
-            arm64: v1.37.6-arm64@sha256:205b0c1ba82122e3414e8e25ba4220f2c58aa6d5c6f55d2e1225c9fead7b11a0
+            amd64: v1.37.6-amd64@sha256:e2f1733decb8f938bcbb2c27662fe232032dbe2e488daea82fb354ed171e1d27
+            arm64: v1.37.6-arm64@sha256:d5024703a012f345eb75b254e9c7f35a58c7a0ae52dc01ef23e1261973416d4b
     kube-proxy:
         repo: proxy.replicated.com/library/kube-proxy
         tag:
-            amd64: v1.35.10-amd64@sha256:538733bd30e931e3ace0a80a11ff18b3cea51d7733e7ebb6318c942048c8d909
-            arm64: v1.35.10-arm64@sha256:911ba489bd34ec51503174183c1faf3be253df6f15d2f7b07624b12e489ce6a7
+            amd64: v1.35.10-amd64@sha256:e38f2b003ac7d3d93ae1835fdba29bb63cfbd088323b5ad474dca08e89039b27
+            arm64: v1.35.10-arm64@sha256:ed87fca6bec1bbc97a99a220a9b677d6f421765596f5fc88c62832b797dd8f62
     metrics-server:
         repo: proxy.replicated.com/library/metrics-server
         tag:
-            amd64: v0.9.2-amd64@sha256:72739dfbdf39e562832772c849c83a21302cc7a3c4f9b5c9242c455cbce2f567
-            arm64: v0.9.2-arm64@sha256:a9b04d98a72547a4f2281e51f5b6e5fa82c9bdaa09ccfee3da727f78b9a47d6f
+            amd64: v0.9.2-amd64@sha256:f50a982aa51be2411b330e67872de2221825c78604be284a61cdb559d0cf30d5
+            arm64: v0.9.2-arm64@sha256:a45663a6bee49d5c992d68cacad05d6a0e79f9c113dbbd15c490d858778780d2
     pause:
         repo: proxy.replicated.com/library/pause
         tag:
