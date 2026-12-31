@@ -11,8 +11,8 @@ images:
     velero:
         repo: proxy.replicated.com/library/velero
         tag:
-            amd64: v1.18.5-amd64@sha256:b8a9b5fc2890197f6df054eb134d2a40f51060638c21d95dd39b011b2b9f8c9b
-            arm64: v1.18.5-arm64@sha256:c38a1137e58a3746b6791467ab304f1b369fb31012ca3c1fe791c713de387ebd
+            amd64: v1.18.5-amd64@sha256:e7d3cd7924418b87a8d5cf6b4f81e9ca8f364968502b542dc42dc7db417002e2
+            arm64: v1.18.5-arm64@sha256:bcc19db83b31b3de58d7566da2e3e5da1be93d80ad3847cea3fe5080e3eb4ac4
     velero-plugin-for-aws:
         repo: proxy.replicated.com/library/velero-plugin-for-aws
         tag:
