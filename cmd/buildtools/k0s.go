@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
@@ -11,7 +12,7 @@ import (
 	"github.com/replicatedhq/embedded-cluster/pkg/config"
 	"github.com/replicatedhq/embedded-cluster/pkg/release"
 	"github.com/sirupsen/logrus"
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 var k0sImageComponents = map[string]addonComponent{
@@ -109,7 +110,7 @@ var updateK0sImagesCommand = &cli.Command{
 	Name:      "k0s",
 	Usage:     "Updates the k0s images",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating k0s images")
 
 		sv, err := getK0sVersion()
@@ -125,7 +126,7 @@ var updateK0sImagesCommand = &cli.Command{
 		k0sImages := config.ListK0sImages(k0sv1beta1.DefaultClusterConfig())
 
 		metaImages, err := UpdateImages(
-			c.Context, k0sImageComponents, config.Metadata(k0sMinor).Images, k0sImages, c.StringSlice("image"),
+			ctx, k0sImageComponents, config.Metadata(k0sMinor).Images, k0sImages, c.StringSlice("image"),
 		)
 		if err != nil {
 			return fmt.Errorf("failed to update images: %w", err)

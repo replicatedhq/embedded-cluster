@@ -10,7 +10,7 @@ import (
 	"github.com/replicatedhq/embedded-cluster/pkg/helm"
 	"github.com/replicatedhq/embedded-cluster/pkg/release"
 	"github.com/sirupsen/logrus"
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 	"helm.sh/helm/v3/pkg/repo"
 )
 
@@ -35,7 +35,7 @@ var updateSeaweedFSAddonCommand = &cli.Command{
 	Name:      "seaweedfs",
 	Usage:     "Updates the SeaweedFS addon",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating seaweedfs addon")
 
 		hcli, err := NewHelm()
@@ -49,7 +49,7 @@ var updateSeaweedFSAddonCommand = &cli.Command{
 			logrus.Infof("using input override from INPUT_SEAWEEDFS_CHART_VERSION: %s", nextChartVersion)
 		} else {
 			logrus.Infof("fetching the latest seaweedfs chart version")
-			latest, err := LatestChartVersion(c.Context, hcli, seaweedfsRepo, "seaweedfs")
+			latest, err := LatestChartVersion(ctx, hcli, seaweedfsRepo, "seaweedfs")
 			if err != nil {
 				return fmt.Errorf("failed to get the latest seaweedfs chart version: %v", err)
 			}
@@ -65,7 +65,7 @@ var updateSeaweedFSAddonCommand = &cli.Command{
 		}
 
 		logrus.Infof("mirroring seaweedfs chart version %s", nextChartVersion)
-		if err := MirrorChart(c.Context, hcli, seaweedfsRepo, "seaweedfs", nextChartVersion); err != nil {
+		if err := MirrorChart(ctx, hcli, seaweedfsRepo, "seaweedfs", nextChartVersion); err != nil {
 			return fmt.Errorf("failed to mirror seaweedfs chart: %v", err)
 		}
 
@@ -75,7 +75,7 @@ var updateSeaweedFSAddonCommand = &cli.Command{
 
 		logrus.Infof("updating seaweedfs images")
 
-		err = updateSeaweedFSAddonImages(c.Context, hcli, withproto, nextChartVersion, nil)
+		err = updateSeaweedFSAddonImages(ctx, hcli, withproto, nextChartVersion, nil)
 		if err != nil {
 			return fmt.Errorf("failed to update seaweedfs images: %w", err)
 		}
@@ -90,7 +90,7 @@ var updateSeaweedFSImagesCommand = &cli.Command{
 	Name:      "seaweedfs",
 	Usage:     "Updates the seaweedfs images",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating seaweedfs images")
 
 		hcli, err := NewHelm()
@@ -101,7 +101,7 @@ var updateSeaweedFSImagesCommand = &cli.Command{
 
 		current := seaweedfs.Metadata
 
-		err = updateSeaweedFSAddonImages(c.Context, hcli, current.Location, current.Version, c.StringSlice("image"))
+		err = updateSeaweedFSAddonImages(ctx, hcli, current.Location, current.Version, c.StringSlice("image"))
 		if err != nil {
 			return fmt.Errorf("failed to update seaweedfs images: %w", err)
 		}

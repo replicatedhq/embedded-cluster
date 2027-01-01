@@ -11,7 +11,7 @@ import (
 	"github.com/replicatedhq/embedded-cluster/pkg/helm"
 	"github.com/replicatedhq/embedded-cluster/pkg/release"
 	"github.com/sirupsen/logrus"
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 	"helm.sh/helm/v3/pkg/repo"
 )
 
@@ -62,7 +62,7 @@ var updateOpenEBSAddonCommand = &cli.Command{
 	Name:      "openebs",
 	Usage:     "Updates the OpenEBS addon",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating openebs addon")
 
 		hcli, err := NewHelm()
@@ -76,7 +76,7 @@ var updateOpenEBSAddonCommand = &cli.Command{
 			logrus.Infof("using input override from INPUT_OPENEBS_CHART_VERSION: %s", nextChartVersion)
 		} else {
 			logrus.Infof("fetching the latest openebs chart version")
-			latest, err := LatestChartVersion(c.Context, hcli, openebsRepo, "openebs")
+			latest, err := LatestChartVersion(ctx, hcli, openebsRepo, "openebs")
 			if err != nil {
 				return fmt.Errorf("failed to get the latest openebs chart version: %v", err)
 			}
@@ -92,7 +92,7 @@ var updateOpenEBSAddonCommand = &cli.Command{
 		}
 
 		logrus.Infof("mirroring openebs chart version %s", nextChartVersion)
-		if err := MirrorChart(c.Context, hcli, openebsRepo, "openebs", nextChartVersion); err != nil {
+		if err := MirrorChart(ctx, hcli, openebsRepo, "openebs", nextChartVersion); err != nil {
 			return fmt.Errorf("failed to mirror openebs chart: %v", err)
 		}
 
@@ -100,7 +100,7 @@ var updateOpenEBSAddonCommand = &cli.Command{
 		upstream = addProxyAnonymousPrefix(upstream)
 		withproto := fmt.Sprintf("oci://%s", upstream)
 
-		linuxUtilsVersion, err := findOpenEBSLinuxUtilsVersionFromChart(c.Context, hcli, withproto, nextChartVersion)
+		linuxUtilsVersion, err := findOpenEBSLinuxUtilsVersionFromChart(ctx, hcli, withproto, nextChartVersion)
 		if err != nil {
 			return fmt.Errorf("failed to find openebs linux utils version from chart: %w", err)
 		}
@@ -108,7 +108,7 @@ var updateOpenEBSAddonCommand = &cli.Command{
 
 		logrus.Infof("updating openebs images")
 
-		err = updateOpenEBSAddonImages(c.Context, hcli, withproto, nextChartVersion, linuxUtilsVersion, nil)
+		err = updateOpenEBSAddonImages(ctx, hcli, withproto, nextChartVersion, linuxUtilsVersion, nil)
 		if err != nil {
 			return fmt.Errorf("failed to update openebs images: %w", err)
 		}
@@ -123,7 +123,7 @@ var updateOpenEBSImagesCommand = &cli.Command{
 	Name:      "openebs",
 	Usage:     "Updates the openebs images",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating openebs images")
 
 		hcli, err := NewHelm()
@@ -142,7 +142,7 @@ var updateOpenEBSImagesCommand = &cli.Command{
 		linuxUtilsVersion = strings.TrimSuffix(linuxUtilsVersion, "-amd64")
 		linuxUtilsVersion = strings.TrimPrefix(linuxUtilsVersion, "v")
 
-		err = updateOpenEBSAddonImages(c.Context, hcli, current.Location, current.Version, linuxUtilsVersion, c.StringSlice("image"))
+		err = updateOpenEBSAddonImages(ctx, hcli, current.Location, current.Version, linuxUtilsVersion, c.StringSlice("image"))
 		if err != nil {
 			return fmt.Errorf("failed to update openebs images: %w", err)
 		}

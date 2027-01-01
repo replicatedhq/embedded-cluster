@@ -10,7 +10,7 @@ import (
 	"github.com/replicatedhq/embedded-cluster/pkg/helm"
 	"github.com/replicatedhq/embedded-cluster/pkg/release"
 	"github.com/sirupsen/logrus"
-	"github.com/urfave/cli/v2"
+	"github.com/urfave/cli/v3"
 )
 
 var operatorImageComponents = map[string]addonComponent{
@@ -32,7 +32,7 @@ var updateOperatorAddonCommand = &cli.Command{
 	Name:      "embeddedclusteroperator",
 	Usage:     "Updates the Embedded Cluster Operator addon",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating embedded cluster operator addon")
 
 		hcli, err := NewHelm()
@@ -47,7 +47,7 @@ var updateOperatorAddonCommand = &cli.Command{
 		} else {
 			logrus.Infof("fetching the latest embedded cluster release")
 			latest, err := GetGitHubRelease(
-				c.Context, "replicatedhq", "embedded-cluster",
+				ctx, "replicatedhq", "embedded-cluster",
 				func(tag string) bool {
 					return !strings.Contains(tag, "build")
 				},
@@ -80,7 +80,7 @@ var updateOperatorAddonCommand = &cli.Command{
 			}
 		}
 
-		err = updateOperatorAddonImages(c.Context, hcli, chartURL, nextChartVersion, nil)
+		err = updateOperatorAddonImages(ctx, hcli, chartURL, nextChartVersion, nil)
 		if err != nil {
 			return fmt.Errorf("failed to update embedded cluster operator images: %w", err)
 		}
@@ -95,7 +95,7 @@ var updateOperatorImagesCommand = &cli.Command{
 	Name:      "embeddedclusteroperator",
 	Usage:     "Updates the embedded cluster operator images",
 	UsageText: environmentUsageText,
-	Action: func(c *cli.Context) error {
+	Action: func(ctx context.Context, c *cli.Command) error {
 		logrus.Infof("updating embedded cluster operator images")
 
 		hcli, err := NewHelm()
@@ -106,7 +106,7 @@ var updateOperatorImagesCommand = &cli.Command{
 
 		current := embeddedclusteroperator.Metadata
 
-		err = updateOperatorAddonImages(c.Context, hcli, current.Location, current.Version, c.StringSlice("image"))
+		err = updateOperatorAddonImages(ctx, hcli, current.Location, current.Version, c.StringSlice("image"))
 		if err != nil {
 			return fmt.Errorf("failed to update embedded cluster operator images: %w", err)
 		}
