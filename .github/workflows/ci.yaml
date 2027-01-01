@@ -473,6 +473,15 @@ jobs:
           curl -fsSL https://dl.dagger.io/dagger/install.sh | sh
           sudo mv ./bin/dagger /usr/local/bin/dagger
 
+      - name: Login to DockerHub to avoid rate limiting
+        # Best-effort rate-limit mitigation only: fork pull requests have no
+        # Docker Hub secrets, so a missing or failed login must not fail the job.
+        continue-on-error: true
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USER }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+
       - name: Export versions
         run: |
           version_suffix=
@@ -626,6 +635,15 @@ jobs:
         run: |
           curl -fsSL https://dl.dagger.io/dagger/install.sh | sh
           sudo mv ./bin/dagger /usr/local/bin/dagger
+
+      - name: Login to DockerHub to avoid rate limiting
+        # Best-effort rate-limit mitigation only: fork pull requests have no
+        # Docker Hub secrets, so a missing or failed login must not fail the job.
+        continue-on-error: true
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USER }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
 
       - name: Build
         env:
